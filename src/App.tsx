@@ -3,17 +3,21 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   ArrowUp,
   ArrowUpRight,
+  BookOpen,
   Check,
+  Code2,
   Copy,
   Cpu,
   ExternalLink,
+  Globe,
   Instagram,
+  Landmark,
   Monitor,
-  Palette,
+  Video,
   Wrench,
 } from 'lucide-react';
 import {
@@ -22,6 +26,7 @@ import {
   OPERATING_SYSTEMS,
   PC_SPECS,
   PROFILE,
+  RESEARCH_INTERESTS,
   SKILLS,
   type CarCategory,
   type GameCategory,
@@ -29,16 +34,27 @@ import {
 import { Navbar } from './components/Navbar';
 import { CarVisual } from './components/CarVisual';
 import { GamePosterVisual } from './components/GamePosterVisual';
-import { DetailModal, type ModalTarget } from './components/DetailModal';
+import { type ModalTarget } from './components/DetailModal';
 import { ScrollReveal } from './components/ScrollReveal';
+
+const DetailModal = lazy(() =>
+  import('./components/DetailModal').then((mod) => ({ default: mod.DetailModal }))
+);
 
 const CAR_CATEGORIES: CarCategory[] = ['All', 'Hypercar', 'Muscle', 'Sports'];
 const GAME_CATEGORIES: GameCategory[] = ['All', 'Horror', 'Open World & Action', 'Racing'];
 
 const SKILL_ICON_MAP = {
+  'web-dev': Code2,
+  'youtube-editor': Video,
   'pc-building': Cpu,
-  'graphics-editing': Palette,
   'diy-tech': Wrench,
+} as const;
+
+const RESEARCH_ICON_MAP = {
+  history: Landmark,
+  islam: BookOpen,
+  politics: Globe,
 } as const;
 
 export default function App() {
@@ -97,95 +113,119 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#0a0a0c] text-[#f4f4f6] overflow-x-hidden">
+    <div id="top" className="min-h-screen page-atmosphere text-[#f4f4f6] overflow-x-hidden">
       <Navbar />
 
       <main>
         {/* 1. HERO SECTION — Split-screen layout with matching visual height */}
-        <section className="relative overflow-hidden border-b border-white/[0.06]">
-          {/* Subtle atmospheric background glow */}
+        <section className="relative overflow-hidden border-b border-white/[0.07]">
+          {/* Animated ambient studio lighting */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-32 left-1/4 h-[420px] w-[420px] rounded-full bg-[#e10600]/[0.08] blur-[120px]"
+            className="hero-drift pointer-events-none absolute -top-28 left-1/4 h-[460px] w-[460px] rounded-full bg-[#e10600]/[0.14] blur-[130px]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-10 right-0 h-[360px] w-[360px] rounded-full bg-[#00e5ff]/[0.06] blur-[110px]"
+            className="hero-drift-delayed pointer-events-none absolute top-8 right-0 h-[400px] w-[400px] rounded-full bg-[#00e5ff]/[0.11] blur-[120px]"
           />
 
           <div className="relative mx-auto max-w-6xl px-5 pt-14 pb-16 sm:px-8 lg:pt-20 lg:pb-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               {/* Left typography column */}
               <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-                <p className="text-xs sm:text-sm font-medium tracking-[0.04em] text-zinc-400">
+                <p
+                  className="hero-enter text-xs sm:text-sm font-medium tracking-[0.04em] text-zinc-400"
+                  style={{ animationDelay: '40ms' }}
+                >
                   {PROFILE.roles.join(' · ')}
                 </p>
 
                 <div className="space-y-3">
-                  <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.25rem] font-bold leading-[0.98] tracking-[0.015em] text-white">
+                  <h1
+                    className="hero-enter font-display text-5xl sm:text-6xl lg:text-[4.5rem] font-bold leading-[0.96] tracking-[0.015em] text-white drop-shadow-[0_4px_24px_rgba(225,6,0,0.2)]"
+                    style={{ animationDelay: '120ms' }}
+                  >
                     {PROFILE.displayTitle}
                   </h1>
-                  <p className="font-display text-2xl sm:text-3xl font-semibold tracking-wide text-[#00e5ff]">
+                  <p
+                    className="hero-enter font-display text-2xl sm:text-3xl font-semibold tracking-wide text-[#00e5ff]"
+                    style={{ animationDelay: '200ms' }}
+                  >
                     {PROFILE.subtitle}
                   </p>
                 </div>
 
-                <p className="max-w-xl text-sm sm:text-base leading-relaxed text-zinc-300">
-                  Building custom rigs, exploring dark survival horror and open-world legends,
-                  crafting sharp automotive edits, and collecting dream supercar specs.
+                <p
+                  className="hero-enter max-w-xl text-sm sm:text-base leading-relaxed text-zinc-300"
+                  style={{ animationDelay: '280ms' }}
+                >
+                  Building fast websites, editing sharp YouTube thumbnails and Reels, tuning custom
+                  PC rigs, playing survival horror and open-world legends, and curating supercars.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div
+                  className="hero-enter flex flex-wrap items-center gap-3 pt-2"
+                  style={{ animationDelay: '360ms' }}
+                >
                   <a
                     href="#garage"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#e10600] px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-all hover:bg-[#c50500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
+                    className="btn-crimson inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080b]"
                   >
                     Explore My Garage
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
                     href="#games"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.03] px-6 py-2.5 text-sm font-semibold text-zinc-100 whitespace-nowrap shrink-0 transition-colors hover:border-[#00e5ff]/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-6 py-2.5 text-sm font-semibold text-zinc-100 whitespace-nowrap shrink-0 transition-all hover:border-[#00e5ff]/70 hover:bg-[#00e5ff]/[0.08] hover:text-white hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff]"
                   >
                     View Game Vault
                   </a>
                 </div>
               </div>
 
-              {/* Right visual showcase container */}
-              <div className="lg:col-span-6">
-                <div className="relative h-full min-h-[280px] sm:min-h-[340px] lg:min-h-[400px] overflow-hidden rounded-2xl border border-white/10 bg-[#111116]">
-                  {!heroImgError ? (
-                    <img
-                      src={PROFILE.heroImage}
-                      alt="Crimson red mid-engine hypercar in a dark obsidian garage with red and cyan strip lights"
-                      referrerPolicy="no-referrer"
-                      onError={() => setHeroImgError(true)}
-                      className="h-full w-full object-cover object-center"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center blueprint-grid text-zinc-400 text-sm">
-                      Garage Showcase Visual
+              {/* Right visual showcase container with subtle glowing frame */}
+              <div className="lg:col-span-6 hero-media-enter">
+                <div className="group h-full rounded-2xl p-[1px] bg-gradient-to-br from-[#e10600]/60 via-white/15 to-[#00e5ff]/55 shadow-[0_24px_60px_-20px_rgba(225,6,0,0.32)]">
+                  <div className="card-shine relative h-full min-h-[280px] sm:min-h-[340px] lg:min-h-[400px] overflow-hidden rounded-[15px] bg-[#0e0e14]">
+                    {!heroImgError ? (
+                      <img
+                        src={PROFILE.heroImage}
+                        alt="Crimson red mid-engine hypercar in a dark obsidian garage with red and cyan strip lights"
+                        width={1280}
+                        height={720}
+                        referrerPolicy="no-referrer"
+                        fetchPriority="high"
+                        decoding="sync"
+                        onError={() => setHeroImgError(true)}
+                        className="h-full w-full object-cover object-center contrast-[1.06] saturate-[1.12] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center blueprint-grid text-zinc-400 text-sm">
+                        Garage Showcase Visual
+                      </div>
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080b]/78 via-transparent to-transparent" />
+                    <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                      <div>
+                        <p className="text-xs font-mono text-zinc-300">Featured Vision</p>
+                        <p className="font-display text-xl font-semibold text-white tracking-wide">
+                          Performance &amp; Dark Studio Design
+                        </p>
+                      </div>
+                      <span className="text-xs font-mono text-[#00e5ff] whitespace-nowrap shrink-0">
+                        {PROFILE.instagramHandle}
+                      </span>
                     </div>
-                  )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/85 via-[#0a0a0c]/15 to-transparent" />
-                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-mono text-zinc-300">Featured Vision</p>
-                      <p className="font-display text-xl font-semibold text-white tracking-wide">
-                        Performance &amp; Dark Studio Design
-                      </p>
-                    </div>
-                    <span className="text-xs font-mono text-[#00e5ff] whitespace-nowrap shrink-0">
-                      {PROFILE.instagramHandle}
-                    </span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Full-width summary strip below the hero split */}
-            <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 border-t border-white/[0.08] pt-8">
+            <div
+              className="hero-enter mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 border-t border-white/[0.09] pt-8"
+              style={{ animationDelay: '440ms' }}
+            >
               <div>
                 <p className="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums">
                   {String(DREAM_GARAGE.length).padStart(2, '0')}
@@ -205,8 +245,8 @@ export default function App() {
                 <p className="mt-1 text-xs sm:text-sm text-zinc-400">Configured OS Setups</p>
               </div>
               <div>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-white">Dual</p>
-                <p className="mt-1 text-xs sm:text-sm text-zinc-400">Monitor Editing Rig</p>
+                <p className="font-display text-3xl sm:text-4xl font-bold text-white tabular-nums">16GB</p>
+                <p className="mt-1 text-xs sm:text-sm text-zinc-400">RAM · GTX 1060 6GB</p>
               </div>
             </div>
           </div>
@@ -220,18 +260,22 @@ export default function App() {
           <div className="marquee-track text-xs font-mono tracking-[0.14em] text-zinc-500 uppercase">
             {[0, 1].map((dup) => (
               <div key={dup} className="flex items-center gap-8 pr-8 whitespace-nowrap">
+                <span>Website Development</span>
+                <span className="text-[#00e5ff]">·</span>
+                <span>YouTube &amp; Reels Editing</span>
+                <span className="text-[#e10600]">·</span>
                 <span>Supercars &amp; Hypercars</span>
-                <span className="text-[#e10600]">·</span>
+                <span className="text-[#00e5ff]">·</span>
                 <span>Resident Evil Franchise</span>
-                <span className="text-[#00e5ff]">·</span>
-                <span>Open-World Modding</span>
                 <span className="text-[#e10600]">·</span>
-                <span>PC Building &amp; Multi-Boot OS</span>
+                <span>Open-World Modding</span>
                 <span className="text-[#00e5ff]">·</span>
-                <span>YouTube Thumbnails &amp; Reels</span>
+                <span>PC Building &amp; Multi-Boot OS</span>
                 <span className="text-[#e10600]">·</span>
                 <span>DIY Electronics Tinkering</span>
                 <span className="text-[#00e5ff]">·</span>
+                <span>History · Islam · World Politics</span>
+                <span className="text-[#e10600]">·</span>
               </div>
             ))}
           </div>
@@ -244,20 +288,20 @@ export default function App() {
               <div className="space-y-2">
                 <p className="text-xs font-mono text-[#00e5ff] tracking-wide">01. Profile</p>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-                  About &amp; Core Skills
+                  About Me
                 </h2>
               </div>
               <p className="max-w-md text-sm text-zinc-400">
-                Combining classroom curiosity with hands-on PC building, gaming worlds, and
-                automotive visual design.
+                Hands-on builder, creative editor, and curious researcher connecting technology,
+                design, and how the past shapes today’s world.
               </p>
             </div>
           </ScrollReveal>
 
           <ScrollReveal delayMs={80}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              {/* Bio card */}
-              <div className="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              {/* Bio card with authentic 3-paragraph story */}
+              <div className="lg:col-span-7 glass-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-7">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                     <span className="text-white font-medium">{PROFILE.name}</span>
@@ -267,62 +311,128 @@ export default function App() {
                     <span className="font-mono text-[#00e5ff]">{PROFILE.instagramHandle}</span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
-                    Obsessed with how fast machines, games, and custom PCs work.
+                    Hands-on tech lover, creative builder, and curious researcher.
                   </h3>
-                  <p className="text-sm sm:text-base leading-relaxed text-zinc-300">
-                    {PROFILE.bio}
-                  </p>
+                  <div className="space-y-3.5 text-sm sm:text-[15px] leading-relaxed text-zinc-300 max-w-[65ch]">
+                    {PROFILE.bioParagraphs.map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/[0.08] pt-5 text-xs text-zinc-400">
                   <div>
-                    <p className="text-zinc-500">Focus Areas</p>
-                    <p className="mt-1 font-medium text-zinc-200">Hardware &amp; Modding</p>
+                    <p className="text-zinc-500">Systems &amp; Tech</p>
+                    <p className="mt-1 font-medium text-zinc-200">Windows · Linux · macOS</p>
                   </div>
                   <div>
-                    <p className="text-zinc-500">Creative Output</p>
-                    <p className="mt-1 font-medium text-zinc-200">Thumbnails &amp; Reels</p>
+                    <p className="text-zinc-500">Creative Craft</p>
+                    <p className="mt-1 font-medium text-zinc-200">Design · Video · Web</p>
                   </div>
                   <div>
-                    <p className="text-zinc-500">Favorite Genres</p>
-                    <p className="mt-1 font-medium text-zinc-200">Horror · Open World · Sim</p>
+                    <p className="text-zinc-500">Mindset</p>
+                    <p className="mt-1 font-medium text-zinc-200">Learn by doing &amp; tuning</p>
                   </div>
                 </div>
               </div>
 
               {/* Atmospheric automotive visual showcase */}
-              <div className="lg:col-span-5 relative min-h-[260px] overflow-hidden rounded-2xl border border-white/10 bg-[#111116]">
+              <div className="group card-shine hover-glow-crimson lg:col-span-5 relative min-h-[280px] overflow-hidden rounded-2xl border border-white/12 bg-[#111116]">
                 {!muscleImgError ? (
                   <img
                     src={PROFILE.muscleShowcaseImage}
                     alt="Gloss black American V8 muscle coupe in dark moody studio mist with warm red headlights"
+                    width={900}
+                    height={675}
                     referrerPolicy="no-referrer"
                     loading="lazy"
+                    decoding="async"
                     onError={() => setMuscleImgError(true)}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center contrast-[1.08] saturate-[1.12] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center blueprint-grid text-zinc-400 text-sm">
                     Automotive Render Study
                   </div>
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0a0c]/88 via-[#0a0a0c]/20 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08080b]/82 via-[#08080b]/15 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 space-y-1">
                   <p className="text-xs font-mono text-[#ff5954]">Visual Direction</p>
                   <p className="font-display text-xl font-semibold text-white">
                     Dark Automotive Mood &amp; Edits
                   </p>
                   <p className="text-xs text-zinc-300">
-                    High-contrast renders, Canva compositions, and bold typography.
+                    High-contrast renders, thumbnails, reels, and modern web projects.
                   </p>
                 </div>
               </div>
             </div>
           </ScrollReveal>
 
-          {/* Interactive Skill Selector Cards */}
-          <ScrollReveal delayMs={140}>
-            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Research Interests Band — Clear visual separation from Tech & Design */}
+          <ScrollReveal delayMs={110}>
+            <div className="mt-10 pt-8 border-t border-white/[0.08]">
+              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-5">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-wide">
+                  Beyond Tech: Research Interests
+                </h3>
+                <p className="text-xs font-mono text-zinc-400">
+                  History · Islam &amp; Religion · World Politics
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {RESEARCH_INTERESTS.map((topic) => {
+                  const TopicIcon = RESEARCH_ICON_MAP[topic.id];
+                  const isCyan = topic.accent === 'cyan';
+                  return (
+                    <div
+                      key={topic.id}
+                      className={`card-shine rounded-2xl border border-white/[0.09] bg-[#101016]/90 p-5 sm:p-6 ${
+                        isCyan ? 'hover-glow-cyan' : 'hover-glow-crimson'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="space-y-0.5">
+                          <h4 className="font-display text-xl font-bold text-white">
+                            {topic.title}
+                          </h4>
+                          <p
+                            className={`text-xs font-medium ${
+                              isCyan ? 'text-[#00e5ff]' : 'text-[#ff6964]'
+                            }`}
+                          >
+                            {topic.subtitle}
+                          </p>
+                        </div>
+                        <TopicIcon
+                          className={`h-5 w-5 shrink-0 mt-0.5 ${
+                            isCyan ? 'text-[#00e5ff]' : 'text-[#e10600]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                        {topic.description}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* Technical & Creative Core Skills */}
+          <ScrollReveal delayMs={150}>
+            <div className="mt-10 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-5">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-white tracking-wide">
+                Technical &amp; Creative Skills
+              </h3>
+              <p className="text-xs font-mono text-zinc-400">
+                Select any card to inspect tools &amp; workflow
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {SKILLS.map((skill) => {
                 const Icon = SKILL_ICON_MAP[skill.id as keyof typeof SKILL_ICON_MAP] ?? Cpu;
                 const isActive = skill.id === activeSkill.id;
@@ -374,8 +484,11 @@ export default function App() {
               })}
             </div>
 
-            {/* Active Skill Breakdown Panel */}
-            <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#111116]/80 p-6 sm:p-8">
+            {/* Active Skill Breakdown Panel with swap animation */}
+            <div
+              key={activeSkill.id}
+              className="panel-swap mt-5 glass-panel rounded-2xl p-6 sm:p-8"
+            >
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
                 <div className="space-y-2 lg:max-w-sm">
                   <p className="text-xs font-mono text-zinc-400">
@@ -414,7 +527,7 @@ export default function App() {
         {/* 3. MY DREAM GARAGE (SUPERCAR SHOWCASE) */}
         <section
           id="garage"
-          className="border-t border-white/[0.06] bg-[#0d0d11]/60 py-20 lg:py-24"
+          className="border-t border-white/[0.06] bg-[#0b0b10]/70 py-20 lg:py-24"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <ScrollReveal>
@@ -472,13 +585,17 @@ export default function App() {
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCars.map((car) => (
+            <div
+              key={carFilter}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {filteredCars.map((car, index) => (
                 <button
                   key={car.id}
                   type="button"
                   onClick={() => setModalTarget({ type: 'car', item: car })}
-                  className={`group card-enter text-left flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121217] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] ${
+                  style={{ animationDelay: `${index * 45}ms` }}
+                  className={`group card-enter text-left flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111117]/95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] ${
                     car.accent === 'crimson' ? 'hover-glow-crimson' : 'hover-glow-cyan'
                   }`}
                 >
@@ -579,13 +696,17 @@ export default function App() {
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredGames.map((game) => (
+            <div
+              key={gameFilter}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            >
+              {filteredGames.map((game, index) => (
                 <button
                   key={game.id}
                   type="button"
                   onClick={() => setModalTarget({ type: 'game', item: game })}
-                  className={`group card-enter text-left flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121217] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] ${
+                  style={{ animationDelay: `${index * 40}ms` }}
+                  className={`group card-shine card-enter text-left flex flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111117]/95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00e5ff] ${
                     game.accent === 'crimson' ? 'hover-glow-crimson' : 'hover-glow-cyan'
                   }`}
                 >
@@ -614,7 +735,7 @@ export default function App() {
         {/* 5. WORKSTATION / PC SPECS SECTION */}
         <section
           id="workstation"
-          className="border-t border-white/[0.06] bg-[#0d0d11]/60 py-20 lg:py-24"
+          className="border-t border-white/[0.06] bg-[#0b0b10]/70 py-20 lg:py-24"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <ScrollReveal>
@@ -628,38 +749,41 @@ export default function App() {
                   </h2>
                 </div>
                 <p className="max-w-md text-sm text-zinc-400">
-                  Custom gaming and editing rig tuned for multi-OS experimentation, modded open
-                  worlds, and dual-monitor workflow.
+                  Real daily setup (<span className="font-mono text-zinc-300">HASAANXP</span>) built
+                  inside a custom RGB gaming casing for 1080p gaming, editing, and multi-OS tinkering.
                 </p>
               </div>
             </ScrollReveal>
 
             <ScrollReveal delayMs={80}>
-              {/* Restrained neon-accented frame around single-elevation hardware card */}
-              <div className="rounded-2xl p-[1px] bg-gradient-to-br from-[#e10600]/45 via-white/10 to-[#00e5ff]/45">
-                <div className="overflow-hidden rounded-[15px] bg-[#101015] grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* Animated RGB border matching Hasaan's Custom RGB Gaming Casing */}
+              <div className="rgb-border-animated rounded-2xl p-[1.5px]">
+                <div className="overflow-hidden rounded-[14.5px] bg-[#0f0f15] grid grid-cols-1 lg:grid-cols-12 items-stretch">
                   {/* Rig photo */}
-                  <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[420px] bg-[#0c0c10]">
+                  <div className="group card-shine lg:col-span-5 relative min-h-[260px] lg:min-h-[420px] bg-[#0c0c10]">
                     {!rigImgError ? (
                       <img
                         src={PROFILE.workstationImage}
-                        alt="Dual-monitor dark custom gaming PC workstation with subtle red and cyan internal lighting"
+                        alt="Custom dark RGB gaming PC workstation with crimson and cyan lighting"
+                        width={1100}
+                        height={619}
                         referrerPolicy="no-referrer"
                         loading="lazy"
+                        decoding="async"
                         onError={() => setRigImgError(true)}
-                        className="h-full w-full object-cover object-center"
+                        className="h-full w-full object-cover object-center contrast-[1.08] saturate-[1.12] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center gap-2 blueprint-grid text-zinc-400 text-sm">
                         <Monitor className="h-8 w-8 text-zinc-500" aria-hidden="true" />
-                        <span>Dual-Monitor Alienware Setup</span>
+                        <span>HASAANXP RGB Gaming Build</span>
                       </div>
                     )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101015]/85 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f0f15]/78 via-transparent to-transparent" />
                     <div className="absolute bottom-5 left-5 right-5 space-y-1">
-                      <p className="text-xs font-mono text-[#00e5ff]">Main Gaming Rig</p>
+                      <p className="text-xs font-mono text-[#00e5ff]">HASAANXP · Main Rig</p>
                       <p className="font-display text-2xl font-bold text-white">
-                        Alienware Aurora R4 Build
+                        Custom RGB Gaming Casing
                       </p>
                     </div>
                   </div>
@@ -771,7 +895,11 @@ export default function App() {
         </div>
       </footer>
 
-      <DetailModal target={modalTarget} onClose={() => setModalTarget(null)} />
+      {modalTarget && (
+        <Suspense fallback={null}>
+          <DetailModal target={modalTarget} onClose={() => setModalTarget(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

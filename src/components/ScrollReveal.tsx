@@ -30,7 +30,7 @@ export function ScrollReveal({ children, className = '', delayMs = 0 }: ScrollRe
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -16px 0px' }
     );
 
     observer.observe(el);

@@ -1,3 +1,16 @@
+import heroGarageBanner from '../assets/images/hero_garage_banner.webp';
+import carMustangMuscle from '../assets/images/car_mustang_muscle.webp';
+import workstationGamingRig from '../assets/images/workstation_gaming_rig.webp';
+import carLaFerrari from '../assets/images/car_laferrari.webp';
+import carFerrariFxx from '../assets/images/car_ferrari_fxx.webp';
+import carFerrariEnzo from '../assets/images/car_ferrari_enzo.webp';
+import carLamborghiniSian from '../assets/images/car_lamborghini_sian.webp';
+import carLamborghiniHuracan from '../assets/images/car_lamborghini_huracan.webp';
+import carPorscheGt3Rs from '../assets/images/car_porsche_gt3rs.webp';
+import carFordMustangGt from '../assets/images/car_ford_mustang_gt.webp';
+import carChevroletCorvette from '../assets/images/car_chevrolet_corvette.webp';
+import carBmwMSeries from '../assets/images/car_bmw_m_series.webp';
+
 export type CarCategory = 'All' | 'Hypercar' | 'Muscle' | 'Sports';
 
 export type CarSilhouetteType =
@@ -20,7 +33,7 @@ export interface DreamCar {
   topSpeed: string;
   zeroToHundred: string;
   highlight: string;
-  image?: string;
+  image: string;
   silhouette?: CarSilhouetteType;
   accent: 'crimson' | 'cyan';
   featured?: boolean;
@@ -62,69 +75,126 @@ export interface SpecRow {
 export const PROFILE = {
   name: 'Hasaan Gohar',
   displayTitle: 'HASAAN GOHAR',
-  subtitle: 'Gamer. Car Enthusiast. Tech Explorer.',
-  instagramHandle: '@hasaanraja_14',
-  instagramUrl: 'https://www.instagram.com/hasaanraja_14/',
+  subtitle: 'Web Developer. Editor. Gamer. Car Enthusiast.',
+  instagramHandle: '@hasaan.sarfraz',
+  instagramUrl: 'https://www.instagram.com/hasaan.sarfraz/',
   roles: [
     'Class 9 Student',
-    'Hardcore Gamer',
+    'Website Developer',
+    'YouTube & Video Editor',
     'Supercar Enthusiast',
-    'Tech & PC Builder',
+    'PC Builder',
   ],
-  bio: 'A passionate Class 9 student driven by high-speed supercars, immersive survival horror and open-world gaming, PC hardware upgrading, digital graphics editing for YouTube thumbnails and Instagram Reels, and hands-on DIY electronics tinkering.',
-  heroImage: '/src/assets/images/hero_garage_banner_1798271691934.jpg',
-  muscleShowcaseImage: '/src/assets/images/car_mustang_muscle_1798271693707.jpg',
-  workstationImage: '/src/assets/images/workstation_gaming_rig_1798271693522.jpg',
+  bio: "Hey! I'm Hasaan, a hands-on tech lover, creative problem-solver, and curious researcher.",
+  bioParagraphs: [
+    "Hey! I'm Hasaan, a hands-on tech lover, creative problem-solver, and curious researcher. I spend most of my time exploring the world of PC hardware, optimizing systems, and experimenting with different operating systems like Windows, Linux, and macOS.",
+    "On the creative side, I'm into graphic design, video editing, and creating clean visual content—whether it's automotive edits, thumbnails, or web projects like this one. Beyond tech and design, I have a deep passion for researching history, religion (especially Islam), and world politics—always trying to understand how the past shapes today's world.",
+    'I believe in learning by doing, fixing things step by step, and always pushing both my knowledge and my setups to their best performance.',
+  ],
+  heroImage: heroGarageBanner,
+  muscleShowcaseImage: carMustangMuscle,
+  workstationImage: workstationGamingRig,
 };
+
+export interface ResearchInterest {
+  id: 'history' | 'islam' | 'politics';
+  title: string;
+  subtitle: string;
+  description: string;
+  accent: 'crimson' | 'cyan';
+}
+
+export const RESEARCH_INTERESTS: ResearchInterest[] = [
+  {
+    id: 'history',
+    title: 'History',
+    subtitle: 'Civilizations & Turning Points',
+    description:
+      'Studying empires, key historical shifts, and the decisions that shaped how modern societies work today.',
+    accent: 'crimson',
+  },
+  {
+    id: 'islam',
+    title: 'Islam & Religion',
+    subtitle: 'Faith, Heritage & Philosophy',
+    description:
+      'Deeply interested in Islamic history, teachings, and comparative religion to broaden perspective and understanding.',
+    accent: 'cyan',
+  },
+  {
+    id: 'politics',
+    title: 'World Politics',
+    subtitle: 'Geopolitics & Global Affairs',
+    description:
+      'Following international relations, diplomacy, and current events to connect historical roots with today’s world.',
+    accent: 'crimson',
+  },
+];
 
 export const SKILLS: SkillItem[] = [
   {
-    id: 'pc-building',
+    id: 'web-dev',
     index: '01',
-    title: 'PC Building & Optimization',
+    title: 'Website Developer',
     summary:
-      'Custom desktop assembly, multi-OS configuration, performance tuning, and game file modding built for stable high-frame play.',
+      'Building fast, responsive dark-mode websites, personal portfolios, and interactive UI layouts deployed via GitHub and Vercel.',
     accent: 'cyan',
     highlights: [
-      'Custom rig building, cable management, and thermal tuning',
-      'Multi-boot OS setups across Windows 11, 10, 7, Ubuntu, and Hackintosh',
-      'Game file optimization, texture packs, and custom mod installations',
-      'SSD/HDD storage tiering and BIOS memory/power profiling',
+      'Clean responsive layouts built with HTML5, CSS3, Tailwind & React',
+      'Fast page load optimization with WebP assets and lazy rendering',
+      'Interactive filters, modals, smooth scroll, and mobile-first UX',
+      'Version control on GitHub and zero-config deployments on Vercel',
     ],
-    tools: ['Windows 11 / 10 / 7', 'Ubuntu Linux', 'Hackintosh', 'Mod Loaders'],
-    focusNote: 'Built inside a custom Alienware Aurora R4 shell with dual-monitor workflow.',
+    tools: ['HTML5 / CSS3', 'JavaScript / React', 'Tailwind CSS', 'GitHub & Vercel'],
+    focusNote: 'Focused on high-contrast, smooth, modern web experiences that load fast on every device.',
   },
   {
-    id: 'graphics-editing',
+    id: 'youtube-editor',
     index: '02',
-    title: 'Graphics & Video Editing',
+    title: 'YouTube & Video Editor',
     summary:
-      'High-impact visual design crafted for scroll-stopping YouTube thumbnails, vertical Instagram Reels, and stylized automotive renders.',
+      'High-CTR YouTube thumbnails, sharp Instagram Reels pacing, cinematic color grading, and bold automotive visual compositions.',
     accent: 'crimson',
     highlights: [
-      'Click-worthy YouTube gaming thumbnails with dramatic contrast',
-      'Short-form Instagram Reels pacing, typography, and transitions',
-      'AI-assisted supercar concept renders composed and graded in Canva',
-      'Dark-mode color grading built around crimson and cyan highlights',
+      'Scroll-stopping YouTube gaming & car thumbnails with bold type',
+      'Tight short-form Instagram Reels cuts synced with beat transitions',
+      'AI-assisted supercar renders styled and refined inside Canva',
+      'Signature crimson and electric cyan dark-mode color grading',
     ],
-    tools: ['Canva', 'AI Renders', 'Thumbnail Design', 'Reels Editing'],
-    focusNote: 'Always experimenting with lighting contrast and bold automotive typography.',
+    tools: ['YouTube Studio', 'Canva', 'Reels Editing', 'Thumbnail Design'],
+    focusNote: 'Turning raw gameplay clips and car shots into sharp, high-retention edits.',
+  },
+  {
+    id: 'pc-building',
+    index: '03',
+    title: 'PC Building & Optimization',
+    summary:
+      'Custom desktop rigs, multi-OS configurations, storage tuning, and game file modding engineered for smooth gameplay.',
+    accent: 'cyan',
+    highlights: [
+      'Custom rig assembly, airflow tuning, and hardware upgrades',
+      'Multi-boot setups across Windows 11, 10, 7, Ubuntu, and Hackintosh',
+      'Game file optimization, texture packs, and custom modpacks',
+      'SSD + HDD storage tiering for fast boot times and huge libraries',
+    ],
+    tools: ['Windows 11 / 10 / 7', 'Ubuntu Linux', 'Hackintosh', 'Game Mods'],
+    focusNote: 'Running on HASAANXP inside a custom RGB gaming casing with 16GB RAM and GTX 1060 6GB.',
   },
   {
     id: 'diy-tech',
-    index: '03',
-    title: 'DIY Tech & Hardware Tinkering',
+    index: '04',
+    title: 'DIY Tech & Hardware',
     summary:
-      'Hands-on electronics exploration, component swaps, custom lighting adjustments, and practical troubleshooting at the workbench.',
-    accent: 'cyan',
+      'Hands-on electronics exploration, component swaps, cooling tweaks, and practical hardware troubleshooting at the desk.',
+    accent: 'crimson',
     highlights: [
-      'Hands-on electronics disassembly, diagnostics, and repairs',
-      'Hardware customization for cooling airflow and desk acoustics',
-      'Testing cables, power delivery, and peripheral configurations',
-      'Practical problem-solving across older and modern PC platforms',
+      'Hands-on electronics disassembly, wiring checks, and upgrades',
+      'Custom cooling airflow adjustments and cable organization',
+      'Testing power delivery, peripherals, and dual-monitor ergonomics',
+      'Practical troubleshooting across legacy and modern PC builds',
     ],
-    tools: ['Electronics', 'Hardware Mods', 'Cooling Tweaks', 'Diagnostics'],
-    focusNote: 'Curiosity-first approach to learning how every circuit and fan header works.',
+    tools: ['Electronics', 'Cooling Mods', 'Diagnostics', 'Hardware Tweaks'],
+    focusNote: 'Always taking gear apart to understand how every component actually works.',
   },
 ];
 
@@ -142,7 +212,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '2.6 s',
     highlight:
       'Ferrari’s flagship hybrid V12 masterpiece pairing Formula 1 energy recovery with unmistakable sculpted aerodynamics.',
-    image: '/src/assets/images/car_laferrari_1798271690392.jpg',
+    image: carLaFerrari,
     accent: 'crimson',
     featured: true,
   },
@@ -159,6 +229,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '2.5 s',
     highlight:
       'Track-only Corse Clienti laboratory derived from the Enzo—raw V12 acoustics stripped back purely for circuit pace.',
+    image: carFerrariFxx,
     silhouette: 'ferrari-track',
     accent: 'crimson',
   },
@@ -175,6 +246,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '3.1 s',
     highlight:
       'Named after the founder himself, defined by its Formula 1-inspired nose cone, carbon-ceramic brakes, and timeless silhouette.',
+    image: carFerrariEnzo,
     silhouette: 'ferrari-wedge',
     accent: 'crimson',
   },
@@ -191,7 +263,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '2.8 s',
     highlight:
       'Lamborghini’s razor-edged wedge design electrified with a supercapacitor hybrid system and dramatic V12 theater.',
-    image: '/src/assets/images/car_lamborghini_sian_1798271692913.jpg',
+    image: carLamborghiniSian,
     accent: 'cyan',
     featured: true,
   },
@@ -208,6 +280,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '2.9 s',
     highlight:
       'Screaming naturally aspirated V10 precision wrapped in crisp hexagonal lines built for mountain passes and track days.',
+    image: carLamborghiniHuracan,
     silhouette: 'lambo-angular',
     accent: 'cyan',
   },
@@ -224,7 +297,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '3.2 s',
     highlight:
       'Pure motorsport engineering for the road featuring DRS swan-neck rear wing aero and a 9,000 RPM naturally aspirated flat-six.',
-    image: '/src/assets/images/car_porsche_gt3rs_1798271692265.jpg',
+    image: carPorscheGt3Rs,
     accent: 'cyan',
     featured: true,
   },
@@ -241,6 +314,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '4.3 s',
     highlight:
       'Iconic American fastback stance powered by a thunderous Coyote V8 that never goes out of style.',
+    image: carFordMustangGt,
     silhouette: 'muscle-coupe',
     accent: 'crimson',
   },
@@ -257,6 +331,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '2.9 s',
     highlight:
       'American performance transformed into a mid-engine exotic slayer with razor-sharp balance and unmistakable V8 punch.',
+    image: carChevroletCorvette,
     silhouette: 'corvette-mid',
     accent: 'cyan',
   },
@@ -273,6 +348,7 @@ export const DREAM_GARAGE: DreamCar[] = [
     zeroToHundred: '3.4 s',
     highlight:
       'Curated selection of German precision coupes blending aggressive everyday presence with rear-biased M chassis dynamics.',
+    image: carBmwMSeries,
     silhouette: 'bmw-coupe',
     accent: 'cyan',
   },
@@ -466,33 +542,38 @@ export const GAME_VAULT: GameTitle[] = [
 export const PC_SPECS: SpecRow[] = [
   {
     label: 'Processor (CPU)',
-    value: 'Intel Core i7-4790K',
-    detail: '4 Cores / 8 Threads · Unlocked Devil’s Canyon architecture',
+    value: 'Intel Core i5-7400',
+    detail: '4 Cores @ 3.00GHz · Kaby Lake architecture on Lenovo B250 platform',
   },
   {
     label: 'Graphics (GPU)',
-    value: 'NVIDIA GeForce GTX 1070',
-    detail: '8GB GDDR5 VRAM · Tuned for smooth 1080p high-frame gaming & rendering',
+    value: 'NVIDIA GeForce GTX 1060 6GB',
+    detail: '6GB GDDR5 VRAM · Paired with Intel HD Graphics 630 for DisplayPort output',
+  },
+  {
+    label: 'Memory (RAM)',
+    value: '16GB RAM',
+    detail: '16,384MB installed memory for smooth gaming, editing & multitasking',
   },
   {
     label: 'Storage Array',
-    value: '512GB SSD + Dual 500GB HDD',
-    detail: '1.5TB total capacity balancing fast OS boot with large game libraries',
+    value: '512GB NVMe SSD + 500GB HDD',
+    detail: 'Samsung MZVLB512 NVMe SSD (C: / D:) + Toshiba DT01ACA050 500GB HDD (H:)',
   },
   {
-    label: 'Power Supply',
-    value: '500W Corsair PSU',
-    detail: 'Reliable regulated power delivery for stable GPU & CPU loads',
+    label: 'Chassis & Cooling',
+    value: 'Custom RGB Gaming Casing',
+    detail: 'Illuminated RGB mid-tower build housing the HASAANXP setup (Lenovo 10MAS3SE00)',
   },
   {
-    label: 'Chassis',
-    value: 'Dell Alienware Aurora R4',
-    detail: 'Iconic sculpted full-tower chassis customized for airflow & presence',
+    label: 'Display',
+    value: 'Lenovo ThinkVision T24i-10',
+    detail: '1920 × 1080 Full HD · 60Hz · Connected via DisplayPort',
   },
   {
-    label: 'Display Setup',
-    value: 'Dual-Monitor Workstation',
-    detail: 'Extended workspace optimized for multitasking, editing & gaming',
+    label: 'Operating System',
+    value: 'Windows 11 Pro 64-bit',
+    detail: 'DirectX 12 · Build 22631 · Realtek Audio & Wi-Fi / Gigabit Ethernet',
   },
 ];
 

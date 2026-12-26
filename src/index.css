@@ -5,17 +5,23 @@
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-obsidian: #0a0a0c;
-  --color-surface: #121216;
-  --color-surface-elevated: #17171d;
+  --color-obsidian: #08080b;
+  --color-surface: #111117;
+  --color-surface-elevated: #171720;
   --color-crimson: #e10600;
   --color-cyan-accent: #00e5ff;
+}
+
+@property --rgb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #0a0a0c;
+    background-color: #08080b;
     color: #f4f4f6;
     font-family: var(--font-sans);
     color-scheme: dark;
@@ -23,7 +29,7 @@
 
   body {
     overflow-x: hidden;
-    background-color: #0a0a0c;
+    background-color: #08080b;
   }
 
   h1, h2, h3, h4 {
@@ -31,101 +37,246 @@
     text-wrap: balance;
   }
 
-  /* Custom crisp scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #0a0a0c;
+    background: #08080b;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #27272e;
+    background: #2b2b36;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f4a;
+    background: #e10600;
   }
 }
 
-/* Subtle glass surface panel with restrained hairline border */
-.glass-panel {
-  background: rgba(18, 18, 22, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Rich layered studio atmosphere with micro-dot carbon grain */
+.page-atmosphere {
+  background-color: #08080b;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 20% 0%, rgba(225, 6, 0, 0.11), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% 8%, rgba(0, 229, 255, 0.09), transparent 58%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+  background-attachment: fixed;
 }
 
-/* Interactive hover glow cards (crimson or cyan subtle edge) */
+/* Tactile glassmorphism panel with top specular bevel */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 32, 0.84) 0%,
+    rgba(13, 13, 18, 0.88) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 20px 44px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Dynamic hover elevation + neon border glow */
 .hover-glow-crimson {
   transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.8);
 }
 
 .hover-glow-crimson:hover {
-  transform: translateY(-2px);
-  border-color: rgba(225, 6, 0, 0.55);
-  box-shadow: 0 12px 32px -12px rgba(225, 6, 0, 0.25);
+  transform: translateY(-5px) scale(1.012);
+  border-color: rgba(225, 6, 0, 0.72);
+  box-shadow:
+    0 22px 46px -14px rgba(225, 6, 0, 0.36),
+    0 0 0 1px rgba(225, 6, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .hover-glow-cyan {
   transition:
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.8);
 }
 
 .hover-glow-cyan:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 229, 255, 0.55);
-  box-shadow: 0 12px 32px -12px rgba(0, 229, 255, 0.22);
+  transform: translateY(-5px) scale(1.012);
+  border-color: rgba(0, 229, 255, 0.72);
+  box-shadow:
+    0 22px 46px -14px rgba(0, 229, 255, 0.32),
+    0 0 0 1px rgba(0, 229, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Glossy diagonal light sweep across cards on hover */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 58%
+  );
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group:hover .card-shine::after,
+.card-shine:hover::after {
+  transform: translateX(110%);
+}
+
+/* Animated RGB border specifically for the Custom RGB Gaming Casing & Hero accent */
+@keyframes rgb-spin {
+  to {
+    --rgb-angle: 360deg;
+  }
+}
+
+.rgb-border-animated {
+  position: relative;
+  background: conic-gradient(
+    from var(--rgb-angle),
+    #e10600,
+    #ff3b30,
+    #00e5ff,
+    #5b21b6,
+    #e10600
+  );
+  animation: rgb-spin 7s linear infinite;
+  box-shadow:
+    0 0 42px -10px rgba(225, 6, 0, 0.35),
+    0 0 48px -12px rgba(0, 229, 255, 0.3);
 }
 
 /* Subtle engineering grid background texture */
 .blueprint-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-/* Scroll-reveal classes (zero-latency fallback if reduced motion is preferred) */
+/* Ambient floating studio glow drift */
+@keyframes hero-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.hero-drift {
+  animation: hero-drift 10s ease-in-out infinite;
+}
+
+.hero-drift-delayed {
+  animation: hero-drift 12s ease-in-out infinite reverse;
+}
+
+/* Staggered hero entrance choreography */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: hero-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-media-enter {
+  opacity: 0;
+  animation: hero-scale-in 820ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
+}
+
+/* Smooth Intersection Observer scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(28px) scale(0.985);
   transition:
-    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 650ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Staggered card entrance when filtering Garage / Game Vault */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.965);
   }
-
-  .reveal {
+  to {
     opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .hover-glow-crimson:hover,
-  .hover-glow-cyan:hover {
-    transform: none;
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Gentle marquee divider animation */
+.card-enter {
+  opacity: 0;
+  animation: card-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth skill breakdown panel swap */
+@keyframes panel-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-swap {
+  animation: panel-swap 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth marquee editorial divider */
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
@@ -138,33 +289,67 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 36s linear infinite;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Button glow accent */
+.btn-crimson {
+  background: linear-gradient(135deg, #f0140a 0%, #c80500 100%);
+  box-shadow:
+    0 10px 26px -10px rgba(225, 6, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms ease;
+}
+
+.btn-crimson:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 34px -10px rgba(225, 6, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-crimson:active {
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .hero-enter,
+  .hero-media-enter,
+  .card-enter,
+  .panel-swap {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  .rgb-border-animated,
+  .hero-drift,
+  .hero-drift-delayed,
   .marquee-track {
     animation: none;
   }
-}
 
-/* Filter card entrance transition */
-@keyframes card-enter {
-  from {
-    opacity: 0;
-    transform: scale(0.97) translateY(8px);
+  .hover-glow-crimson:hover,
+  .hover-glow-cyan:hover,
+  .btn-crimson:hover {
+    transform: none;
   }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
 
-.card-enter {
-  animation: card-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-enter {
-    animation: none;
+  .card-shine::after {
+    display: none;
   }
 }
