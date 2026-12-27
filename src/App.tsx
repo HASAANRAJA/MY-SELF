@@ -117,6 +117,27 @@ export default function App() {
       <Navbar />
 
       <main>
+        {/* TOP QUOTE BANNER — Compact strip matched to site theme */}
+        <section
+          aria-label="Featured quote"
+          className="relative overflow-hidden bg-[#0c0c12]/80 backdrop-blur-sm"
+        >
+          <div className="quote-hero-fade relative mx-auto max-w-6xl px-5 py-3.5 sm:px-8 sm:py-4 text-center">
+            <blockquote
+              style={{ textWrap: 'balance' }}
+              className="font-display text-base sm:text-lg md:text-xl font-semibold tracking-[0.02em] leading-snug text-zinc-200"
+            >
+              “I am a fan of Umar ibn al-Khattab (RA), who told the Emperor of Rome:{' '}
+              <span className="font-bold text-[#00e5ff] drop-shadow-[0_0_12px_rgba(0,229,255,0.3)]">
+                ‘I do not plead, I command.’
+              </span>
+              ”
+            </blockquote>
+          </div>
+
+          <div aria-hidden="true" className="theme-glow-border h-[1px] w-full" />
+        </section>
+
         {/* 1. HERO SECTION — Split-screen layout with matching visual height */}
         <section className="relative overflow-hidden border-b border-white/[0.07]">
           {/* Animated ambient studio lighting */}
